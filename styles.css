@@ -1,0 +1,194 @@
+:root {
+    --bg-light: #f7f9fb;
+    --accent-teal: #0a8782;
+    --accent-navy: #1f5c82;
+    --accent-tealLight: #14b8ae;
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    background-color: var(--bg-light);
+    color: #0f172a;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Estilización moderna de barras de desplazamiento de tipo Apple */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Retícula cibernética ultra-sutil de fondo, ahora visible sobre claro */
+.bg-cyber-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(12, 45, 74, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 45, 74, 0.045) 1px, transparent 1px);
+}
+
+/* Paneles de efecto Glassmorphism futurista, version clara */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(12, 45, 74, 0.08);
+    box-shadow: 0 4px 24px rgba(12, 45, 74, 0.05);
+}
+
+/* Orbes ambientales de luz para dar profundidad espacial */
+.ambient-glow-1 {
+    filter: blur(150px);
+    animation: floatGlow1 18s infinite alternate ease-in-out;
+}
+.ambient-glow-2 {
+    filter: blur(150px);
+    animation: floatGlow2 22s infinite alternate ease-in-out;
+}
+
+@keyframes floatGlow1 {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.16; }
+    50% { transform: translate(100px, 60px) scale(1.2); opacity: 0.26; }
+    100% { transform: translate(-50px, 120px) scale(0.9); opacity: 0.14; }
+}
+
+@keyframes floatGlow2 {
+    0% { transform: translate(0, 0) scale(1.1); opacity: 0.14; }
+    50% { transform: translate(-80px, -90px) scale(0.85); opacity: 0.22; }
+    100% { transform: translate(120px, -30px) scale(1.05); opacity: 0.16; }
+}
+
+/* Carrusel infinito de marcas comerciales con control suave de velocidad */
+.marquee-container {
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    gap: 5rem;
+}
+
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    min-width: 100%;
+    gap: 5rem;
+    animation: scrollMarquee 30s linear infinite;
+}
+
+@keyframes scrollMarquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Efecto Spotlight: Iluminación de bordes reactivos según la posición del cursor */
+.spotlight-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(12, 45, 74, 0.07);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: 0 2px 16px rgba(12, 45, 74, 0.045);
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        450px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+        rgba(10, 135, 130, 0.07),
+        transparent 40%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.spotlight-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        250px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+        rgba(10, 135, 130, 0.32),
+        transparent 50%
+    );
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    padding: 1.5px;
+    border-radius: 24px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.spotlight-card:hover {
+    box-shadow: 0 8px 28px rgba(12, 45, 74, 0.09);
+}
+
+.spotlight-card:hover::after {
+    opacity: 1;
+}
+
+/* Transiciones fluidas de aparición de bloques */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: var(--transition-smooth);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Panel lateral deslizante (Configurador Drawer) de nivel premium */
+.drawer-overlay {
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.drawer-panel {
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-panel.active {
+    transform: translateX(0);
+}
+
+@keyframes radarPulse {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    50% { transform: scale(1.6); opacity: 0.15; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+.radar-wave {
+    animation: radarPulse 3.5s infinite linear;
+}
